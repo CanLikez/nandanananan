@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Rekomendasi Menu Makanan</title>
+  </head>
+  <body class="bg-slate-100 w-screen h-screen flex items-center justify-center">
+    <div
+      class="container bg-white w-full max-w-2xl p-6 rounded-xl flex flex-col items-center shadow-md"
+    >
+      <h1 class="text-3xl font-bold text-center w-full mb-4">
+        Rekomendasi Menu Makanan Sehat
+      </h1>
+      <p class="text-center mb-2" id="step-counter">Langkah 1 dari 2</p>
+      <div class="bg-slate-200 h-4 w-full rounded-full mb-4" id="loading-bar">
+        <div
+          class="bg-blue-500 h-4 w-[33%] rounded-full transition-all ease-out duration-200"
+        ></div>
+      </div>
+
+      <div class="w-full" id="langkah-1">
+        <h1 class="text-2xl font-semibold w-full mb-2" id="instruction">
+          Langkah 1: Apa riwayat penyakit Anda?
+        </h1>
+        <hr class="my-2 w-full" />
+        <p class="text-lg mb-2 italic w-full" id="sub-instruction">
+          Anda boleh memilih lebih dari satu.
+        </p>
+        <div class="flex flex-col font-medium w-full max-h-60 overflow-y-auto">
+          <label
+            for="penyakit-1"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-1"
+              value="Diabetes"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Diabetes
+          </label>
+          <label
+            for="penyakit-2"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-2"
+              value="Darah Tinggi"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Darah Tinggi
+          </label>
+          <label
+            for="penyakit-3"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-3"
+              value="Asam Urat"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Asam Urat
+          </label>
+          <label
+            for="penyakit-4"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-4"
+              value="Kolesterol Tinggi"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Kolesterol Tinggi
+          </label>
+          <label
+            for="penyakit-5"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-5"
+              value="Gagal Ginjal"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Gagal Ginjal
+          </label>
+          <label
+            for="penyakit-6"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-6"
+              value="Obesitas"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Obesitas
+          </label>
+          <label
+            for="penyakit-7"
+            class="text-lg flex items-center px-4 py-2 rounded-lg hover:bg-slate-100"
+          >
+            <input
+              type="checkbox"
+              name="penyakit"
+              id="penyakit-7"
+              value="Gastritis (Maag)"
+              class="mr-3 w-6 h-6 appearance-none border-2 border-gray-400/75 rounded-md checked:bg-blue-500 checked:border-blue-500 focus:outline-none"
+            />
+            Gastritis (Maag)
+          </label>
+        </div>
+        <div class="flex justify-end mt-4 gap-4" id="buttons-1">
+          <button
+            class="hidden bg-red-600 text-white font-semibold px-6 py-2 rounded hover:bg-red-700"
+            id="back"
+          >
+            Back
+          </button>
+          <button
+            class="bg-blue-500 text-white font-semibold px-6 py-2 rounded hover:bg-blue-600"
+            id="next"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full hidden" id="langkah-2">
+        <h1 class="text-2xl font-semibold w-full mb-2" id="instruction">
+          Langkah 2: Apakah Anda memiliki alergi?
+        </h1>
+        <hr class="my-2 w-full" />
+        <p class="text-lg mb-2 italic w-full" id="sub-instruction">
+          Ketik alergi Anda, pisahkan dengan koma (,) jika lebih dari satu.
+        </p>
+        <div class="flex flex-col font-medium w-full">
+          <input
+            type="text"
+            id="alergi-input"
+            class="w-full p-3 border-2 border-gray-300 rounded-lg text-lg focus:outline-none focus:border-blue-500"
+            placeholder="Contoh: Ikan, Telur, Kacang Tanah"
+          />
+        </div>
+        <div class="flex justify-end mt-4 gap-4" id="buttons-2">
+          <button
+            class="bg-red-600 text-white font-semibold px-6 py-2 rounded hover:bg-red-700"
+            id="back"
+          >
+            Back
+          </button>
+          <button
+            class="bg-blue-500 text-white font-semibold px-6 py-2 rounded hover:bg-blue-600"
+            id="next"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+      <div class="w-full hidden" id="hasil">
+        <h1 class="text-2xl font-semibold w-full mb-2">Hasil Rekomendasi:</h1>
+        <hr class="my-2 w-full" />
+        <p class="text-lg mb-2 italic w-full">
+          Berdasarkan jawaban Anda, berikut adalah rekomendasi menu makanan
+          sehat:
+        </p>
+        <ul class="list-none list-inside mb-4 space-y-2" id="hasil-list"></ul>
+        <div class="flex justify-end mt-4 gap-4" id="buttons-hasil">
+          <button
+            class="bg-blue-500 text-white font-semibold px-6 py-2 rounded hover:bg-blue-600"
+            id="restart"
+          >
+            Mulai Ulang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // === KNOWLEDGE BASE ===
+      const RULES = [
+        { if: "Diabetes", then_dont: ["Gula", "Kue Manis", "Sirup", "Permen"], then_recommend: ["Sayur Hijau", "Tahu", "Tempe", "Nasi Merah", "Buah Apel"] },
+        { if: "Darah Tinggi", then_dont: ["Garam", "Lemak Jenuh", "Makanan Cepat Saji", "Kerupuk"], then_recommend: ["Ikan", "Sayur Hijau", "Buah Pisang", "Nasi Merah"] },
+        { if: "Asam Urat", then_dont: ["Jeroan", "Seafood", "Kacang Tanah"], then_recommend: ["Sayur Hijau", "Nasi Merah", "Buah Pepaya"] },
+        { if: "Kolesterol Tinggi", then_dont: ["Lemak Jenuh", "Daging Merah", "Gorengan"], then_recommend: ["Ikan", "Sayur Hijau", "Buah Apel", "Tahu", "Tempe"] },
+        { if: "Gagal Ginjal", then_dont: ["Jeroan", "Susu", "Keju", "Kacang Kedelai"], then_recommend: ["Sayur Hijau", "Buah Pepaya", "Nasi Putih", "Ikan"] },
+        { if: "Obesitas", then_dont: ["Gula", "Kue Manis", "Makanan Cepat Saji", "Gorengan"], then_recommend: ["Sayur Hijau", "Brokoli", "Ikan", "Buah Apel"] },
+        { if: "Gastritis (Maag)", then_dont: ["Kopi", "Soda", "Makanan Pedas", "Kafein"], then_recommend: ["Nasi Putih", "Sayur Hijau", "Tempe", "Air Putih", "Buah Pisang"] }
+      ];
+
+      const ALL_FOOD = {
+        protein_hewani: ["Ikan", "Ayam", "Telur", "Udang", "Cumi", "Susu", "Keju", "Yogurt"],
+        protein_nabati: ["Tahu", "Tempe", "Kacang Merah", "Kacang Hijau", "Kacang Kedelai"],
+        karbohidrat: ["Nasi Putih", "Nasi Merah", "Roti Gandum", "Kentang", "Singkong", "Ubi"],
+        sayur_dan_buah: ["Sayur Hijau", "Brokoli", "Wortel", "Bayam", "Tomat", "Timun", "Buah Pisang", "Buah Apel", "Buah Pepaya", "Buah Jeruk"],
+        minuman: ["Air Putih", "Teh", "Kopi", "Soda", "Jus Buah"]
+      };
+
+      // === FORWARD CHAINING ENGINE ===
+      function forwardChaining(facts, alergi = []) {
+        let dontSet = new Set();
+        let recommendSet = new Set();
+
+        RULES.forEach((rule) => {
+          if (facts.includes(rule.if)) {
+            rule.then_dont.forEach((item) => dontSet.add(item));
+            rule.then_recommend.forEach((item) => recommendSet.add(item));
+          }
+        });
+
+        alergi.forEach((a) => dontSet.add(a));
+        
+        if (alergi.includes("Udang") || alergi.includes("Cumi") || alergi.includes("Ikan")) {
+            dontSet.add("Seafood");
+        }
+
+        let filteredRecommend = new Set(
+          [...recommendSet].filter((x) => !dontSet.has(x))
+        );
+
+        let allowedCategorized = {};
+        for (const [category, foods] of Object.entries(ALL_FOOD)) {
+          const allowedFoodsInCategory = foods
+            .filter((food) => !dontSet.has(food))
+            .sort(); 
+          allowedCategorized[category] = allowedFoodsInCategory;
+        }
+
+        return {
+          forbidden: [...dontSet].sort(),
+          allowed: allowedCategorized,
+          recommended: [...filteredRecommend].sort(),
+        };
+      }
+
+      // === SISTEM MULTISTEP FORM ===
+      const steps = document.querySelectorAll('[id^="langkah-"]');
+      const hasilDiv = document.getElementById("hasil");
+      const loadingBar = document.getElementById("loading-bar").children[0];
+      const stepCounter = document.getElementById("step-counter");
+      let currentStep = 0;
+
+      let selectedDiseases = [];
+      let selectedAllergies = [];
+
+      function showStep(step) {
+        steps.forEach((stepDiv, index) => {
+          stepDiv.classList.toggle("hidden", index !== step);
+        });
+
+        const totalSlots = steps.length + 1; 
+        let loadingBarWidth = ((step + 1) / totalSlots) * 100;
+        loadingBar.style.width = loadingBarWidth + "%";
+        stepCounter.textContent = `Langkah ${step + 1} dari ${steps.length}`;
+
+        document.querySelectorAll("#back").forEach((btn) => {
+            btn.classList.toggle("hidden", step === 0);
+        });
+      }
+
+      // Fungsi untuk membersihkan dan mengubah format teks
+      function cleanAndFormat(text) {
+          if (!text || text.trim() === "") return "";
+          
+          let lower = text.toLowerCase(); 
+          
+          let titleCased = lower.replace(/\b\w/g, char => char.toUpperCase());
+          
+          return titleCased.trim();
+      }
+      
+      // Handle tombol Next
+      document.querySelectorAll("#next").forEach((button, index) => {
+        button.addEventListener("click", () => {
+          if (index === 0) {
+            // Langkah 1: Penyakit (Logika tidak berubah)
+            const checked = steps[index].querySelectorAll('input[name="penyakit"]:checked');
+            if (checked.length === 0) {
+              alert("Mohon pilih minimal satu penyakit.");
+              return;
+            }
+            selectedDiseases = Array.from(checked).map((cb) => cb.value);
+
+          } else if (index === 1) {
+            // Langkah 2: Alergi (Logika diubah total)
+            
+            const inputElement = document.getElementById("alergi-input");
+            const inputValue = inputElement.value;
+
+            if (inputValue.trim() === "") {
+                selectedAllergies = [];
+            } else {
+                selectedAllergies = inputValue
+                    .split(',')
+                    .map(item => cleanAndFormat(item))
+                    .filter(item => item !== "");
+            }
+          }
+          
+          if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+          } else {
+            showResult();
+          }
+        });
+      });
+
+      // Handle tombol Back
+      document.querySelectorAll("#back").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+          }
+        });
+      });
+
+
+      // Tampilkan hasil akhir
+      function showResult() {
+        steps.forEach((step) => step.classList.add("hidden"));
+        loadingBar.style.width = "100%";
+        stepCounter.textContent = "Hasil Rekomendasi";
+
+        const hasil = forwardChaining(selectedDiseases, selectedAllergies);
+        const hasilList = document.getElementById("hasil-list");
+        hasilList.innerHTML = ""; 
+
+        // 1. Dilarang
+        let forbiddenHtml = `<li><strong class="text-red-600">🚫 Tidak Boleh Dikonsumsi:</strong> ${
+          hasil.forbidden.length > 0 ? hasil.forbidden.join(", ") : "Tidak ada"
+        }</li>`;
+        
+        // 2. Direkomendasikan
+        let recommendedHtml = `<li><strong class="text-green-600">🍽️ Sangat Direkomendasikan:</strong> ${
+          hasil.recommended.length > 0 ? hasil.recommended.join(", ") : "Tidak ada"
+        }</li>`;
+        
+        // 3. Boleh Dikonsumsi (Terkategori)
+        let allowedHtml = '<li><strong class="text-blue-600">✅ Boleh Dikonsumsi (Daftar Lengkap):</strong>';
+        allowedHtml += '<ul class="list-disc list-inside ml-5 mt-1">';
+
+        let totalAllowed = 0;
+        for (const [category, foods] of Object.entries(hasil.allowed)) {
+          if (foods.length > 0) {
+            totalAllowed += foods.length;
+            const categoryName = category.split('_')
+              .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+              .join(' ');
+            allowedHtml += `<li><strong>${categoryName}:</strong> ${foods.join(", ")}</li>`;
+          }
+        }
+        
+        if (totalAllowed === 0) {
+             allowedHtml += "<li>Tidak ada makanan yang terdaftar aman.</li>";
+        }
+        allowedHtml += "</ul></li>";
+
+        hasilList.innerHTML = forbiddenHtml + recommendedHtml + allowedHtml;
+        hasilDiv.classList.remove("hidden");
+      }
+
+      // Tombol ulang
+      document.getElementById("restart").addEventListener("click", () => {
+        currentStep = 0;
+        selectedDiseases = [];
+        selectedAllergies = [];
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(
+            (cb) => (cb.checked = false)
+        );
+        
+        document.getElementById("alergi-input").value = "";
+
+        hasilDiv.classList.add("hidden");
+        showStep(currentStep);
+      });
+
+      showStep(currentStep);
+    </script>
+  </body>
+</html>
